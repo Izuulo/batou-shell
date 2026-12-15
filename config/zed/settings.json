@@ -1,0 +1,16 @@
+// Batou look for Zed, same roles as ~/.config/luciole/colors.toml
+{
+  "theme": { "mode": "dark", "light": "Batou", "dark": "Batou" },
+  "icon_theme": "Zed (Default)",
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_size": 14,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 13,
+  "window_decorations": "server",
+  "telemetry": { "diagnostics": false, "metrics": false },
+  "title_bar": { "show_onboarding_banner": false, "show_user_picture": false },
+  "tab_bar": { "show_nav_history_buttons": false },
+  "scrollbar": { "show": "auto" },
+  "current_line_highlight": "line",
+  "cursor_blink": false
+}

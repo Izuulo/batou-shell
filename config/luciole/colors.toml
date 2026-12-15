@@ -1,0 +1,75 @@
+# Batou palette for Luciole (hand-written; source: ~/.local/share/themes-batou/colors.toml
+# and ~/.config/quickshell/Theme.qml). Luciole live-reloads this file.
+# Role use (from Luciole source): primary = selected sidebar row / selected buttons / pressed;
+# primary_container = file selection fill + selected tab; secondary = 2px keyboard focus ring;
+# hover = hover fill; outline_variant = 1px borders and separators; surface = window background.
+[colors]
+primary = "#9a9488"
+on_primary = "#121212"
+primary_container = "#484641"          # rgba(154,148,136,0.32) over #222220
+on_primary_container = "#f0ece4"
+
+secondary = "#9a9488"
+on_secondary = "#121212"
+secondary_container = "#2c2b28"
+on_secondary_container = "#d8d4cc"
+
+tertiary = "#8a8575"
+on_tertiary = "#121212"
+tertiary_container = "#3a3832"
+on_tertiary_container = "#d8d4cc"
+
+error = "#e19e74"
+on_error = "#121212"
+error_container = "#503c2f"
+on_error_container = "#f0d8c8"
+
+surface = "#222220"
+surface_container_low = "#1c1c1a"
+surface_container = "#262624"
+surface_container_high = "#2c2b28"
+surface_container_highest = "#383735"
+on_surface = "#d8d4cc"
+on_surface_variant = "#8a8575"
+
+outline_variant = "#383735"
+hover = "#383633"                      # rgba(154,148,136,0.18) over #222220
+on_hover = "#d8d4cc"
+shadow = "#000000"
+scrim = "#000000"
+
+# Same palette for an explicit Dark scheme
+[dark]
+primary = "#9a9488"
+on_primary = "#121212"
+primary_container = "#484641"          # rgba(154,148,136,0.32) over #222220
+on_primary_container = "#f0ece4"
+
+secondary = "#9a9488"
+on_secondary = "#121212"
+secondary_container = "#2c2b28"
+on_secondary_container = "#d8d4cc"
+
+tertiary = "#8a8575"
+on_tertiary = "#121212"
+tertiary_container = "#3a3832"
+on_tertiary_container = "#d8d4cc"
+
+error = "#e19e74"
+on_error = "#121212"
+error_container = "#503c2f"
+on_error_container = "#f0d8c8"
+
+surface = "#222220"
+surface_container_low = "#1c1c1a"
+surface_container = "#262624"
+surface_container_high = "#2c2b28"
+surface_container_highest = "#383735"
+on_surface = "#d8d4cc"
+on_surface_variant = "#8a8575"
+
+outline_variant = "#383735"
+hover = "#383633"                      # rgba(154,148,136,0.18) over #222220
+on_hover = "#d8d4cc"
+shadow = "#000000"
+scrim = "#000000"

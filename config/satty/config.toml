@@ -1,0 +1,29 @@
+# Satty (screenshot annotation), Batou palette. Opened by `capture annotate`
+# (SUPER + Print, or the bar's capture menu).
+[general]
+fullscreen = false
+initial-tool = "arrow"
+copy-command = "wl-copy"
+annotation-size-factor = 1
+output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H-%M-%S.png"
+save-after-copy = true
+default-hide-toolbars = false
+primary-highlighter = "block"
+disable-notifications = false
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+
+[font]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[color-palette]
+palette = [
+  "#9a9488",
+  "#c6c4b0",
+  "#e19e74",
+  "#cc6528",
+  "#8f4445",
+  "#d8d4cc",
+  "#222220",
+]

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Session menu in wofi (Batou style from ~/.config/wofi). SUPER + Esc.
+# A second press closes it.
+pkill -x wofi && exit 0
+
+choice=$(printf '%s\n' "󰒲  Suspend" "󰍃  Log out" "󰜉  Reboot" "  Shut down" |
+  wofi --dmenu --prompt "" --width 260 --height 190 --cache-file /dev/null)
+
+case "$choice" in
+  *Suspend)    systemctl suspend ;;
+  *"Log out")  command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()' ;;
+  *Reboot)     systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
+esac

@@ -1,0 +1,110 @@
+# Official repo packages for batou-shell (one per line, '#' starts a comment).
+# Base system, kernel, microcode, GPU driver and firmware are NOT listed here:
+# they belong to your base install.
+
+# Compositor and Hyprland tools
+hyprland
+hyprpaper
+hypridle
+hyprlock
+hyprpicker
+hyprpm
+uwsm
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+qt5-wayland
+qt6-wayland
+gtk-layer-shell
+wayland-utils
+xdg-utils
+
+# Build deps for hyprpm plugins (hyprbars, hyprexpo)
+base-devel
+git
+cmake
+meson
+cpio
+
+# Shell
+quickshell
+
+# Session services
+polkit
+gnome-keyring
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+udiskie
+gvfs
+gvfs-smb
+
+# Audio and media
+pipewire
+pipewire-alsa
+pipewire-jack
+pipewire-pulse
+wireplumber
+gst-plugin-pipewire
+libpulse
+pavucontrol
+playerctl
+mpv
+mpv-mpris
+yt-dlp
+
+# Clipboard, screenshots, notifications, brightness
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+libnotify
+brightnessctl
+ddcutil
+
+# Apps
+kitty
+zathura
+zathura-pdf-mupdf
+swayimg
+zed
+firefox
+file-roller
+wofi
+fastfetch
+ffmpegthumbnailer
+
+# Archives
+unzip
+7zip
+unrar
+
+# Theming
+adw-gtk-theme
+nwg-look
+qt5ct
+qt6ct
+kvantum
+kvantum-qt5
+
+# Fonts
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-dejavu
+ttf-liberation
+
+# Scripts used by the configs
+python
+
+# System upkeep
+ufw
+pacman-contrib
+reflector
+man-db
+man-pages
+tealdeer
+fwupd
+flatpak

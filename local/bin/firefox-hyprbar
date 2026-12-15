@@ -1,0 +1,13 @@
+#!/bin/bash
+# The hyprbars buttons for Firefox, which has no hyprbars bar of its own (see
+# ~/.config/hypr/modules/titlebars.lua). Called by the buttons that
+# ~/.config/mozilla/firefox/batou-chrome/titlebar.uc.js (extras/firefox) puts in the tab bar;
+# runs exactly what the hyprbars buttons run, on the focused window (the
+# Firefox window just clicked). Keep in sync with titlebars.lua.
+# Usage: firefox-hyprbar tile|maximize|close
+case ${1:-} in
+  tile) hyprctl eval 'toggle_tiling()' ;;
+  maximize) hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })' ;;
+  close) hyprctl dispatch 'hl.dsp.window.close()' ;;
+  *) echo "usage: ${0##*/} tile|maximize|close" >&2; exit 2 ;;
+esac >/dev/null

@@ -1,0 +1,259 @@
+/* Firefox UI (tabs, toolbars, menus) in Batou colors.
+   Colors + --batou-radius come from batou-colors.css.
+   Changes here need a Firefox restart. */
+@import url("batou-colors.css");
+
+/* ------------------------------------------------------------ colors */
+:root, :root:-moz-lwtheme, :root[lwtheme] {
+  color-scheme: var(--batou-mode) !important;
+
+  --toolbox-bgcolor: var(--batou-titlebar, var(--batou-bg-light)) !important;
+  --toolbox-bgcolor-inactive: var(--batou-titlebar, var(--batou-bg-light)) !important;
+  --toolbox-textcolor: var(--batou-fg) !important;
+  --toolbox-textcolor-inactive: var(--batou-fg-dim) !important;
+  --lwt-accent-color: var(--batou-titlebar, var(--batou-bg-light)) !important;
+  --lwt-accent-color-inactive: var(--batou-titlebar, var(--batou-bg-light)) !important;
+  --lwt-text-color: var(--batou-fg) !important;
+
+  --toolbar-bgcolor: var(--batou-bg-dark) !important;
+  --toolbar-color: var(--batou-fg) !important;
+  --toolbar-field-background-color: var(--batou-surface) !important;
+  --toolbar-field-color: var(--batou-fg) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-background-color: var(--batou-bg-dark) !important;
+  --toolbar-field-focus-color: var(--batou-fg-bright) !important;
+  --toolbar-field-focus-border-color: var(--batou-accent) !important;
+  --toolbarbutton-hover-background: var(--batou-surface-hover) !important;
+  --toolbarbutton-active-background: var(--batou-surface-active) !important;
+  --chrome-content-separator-color: var(--batou-border) !important;
+
+  --tab-selected-bgcolor: var(--batou-surface-active) !important;
+  --tab-selected-textcolor: var(--batou-fg-bright) !important;
+  --tab-hover-background-color: var(--batou-surface) !important;
+  --tab-loading-fill: var(--batou-accent) !important;
+
+  --arrowpanel-background: var(--batou-bg-dark) !important;
+  --arrowpanel-color: var(--batou-fg) !important;
+  --arrowpanel-border-color: var(--batou-border) !important;
+  --arrowpanel-dimmed: var(--batou-surface-hover) !important;
+  --arrowpanel-dimmed-further: var(--batou-surface-active) !important;
+  --panel-separator-color: var(--batou-border) !important;
+  --urlbarView-highlight-background: var(--batou-selection) !important;
+  --urlbarView-highlight-color: var(--batou-fg-bright) !important;
+  --urlbarView-hover-background: var(--batou-surface-hover) !important;
+
+  --sidebar-background-color: var(--batou-bg-dark) !important;
+  --sidebar-text-color: var(--batou-fg) !important;
+  --sidebar-border-color: var(--batou-border) !important;
+
+  --focus-outline-color: var(--batou-accent) !important;
+  --color-accent-primary: var(--batou-accent) !important;
+  --color-accent-primary-hover: var(--batou-accent-hover) !important;
+  --button-text-color-primary: var(--batou-on-accent) !important;
+  --newtab-background-color: var(--batou-bg) !important;
+}
+
+
+/* ------------------------------------------------------------ tabs, Batou style
+   Flat, one surface with the toolbar, default UI font. Inactive tabs
+   are dimmed text only; the active tab is a filled block (like the active
+   workspace in the bar); hover is a faint fill. */
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar {
+  background: var(--batou-bg-dark) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#navigator-toolbox { border-bottom: 1px solid var(--batou-border) !important; }
+/* Tab strip = hyprbars titlebar color (--batou-titlebar) */
+#navigator-toolbox, #TabsToolbar, #titlebar {
+  background: var(--batou-titlebar, var(--batou-bg-light)) !important;
+}
+#TabsToolbar { padding-inline: 4px !important; }
+
+.tabbrowser-tab { padding-inline: 1px !important; }
+.tabbrowser-tab .tab-background {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+  margin-block: 2px !important;
+}
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background: color-mix(in srgb, var(--batou-titlebar, var(--batou-bg-light)), var(--batou-fg) 8%) !important;
+}
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {
+  background: var(--batou-surface-active) !important;
+}
+.tab-label {
+  font-size: 11.5px !important;
+  color: var(--batou-fg-dim) !important;
+}
+.tabbrowser-tab:hover .tab-label { color: var(--batou-fg) !important; }
+.tabbrowser-tab[selected] .tab-label { color: var(--batou-fg-bright) !important; }
+.tab-icon-image, .tab-throbber, .tab-sharing-icon-overlay { width: 14px !important; height: 14px !important; }
+.tabbrowser-tab:not([selected]) .tab-icon-image { opacity: .7 !important; }
+.tabbrowser-tab:not([selected]):hover .tab-icon-image { opacity: 1 !important; }
+
+/* Close button only on hover or on the active tab */
+.tabbrowser-tab:not([selected]):not(:hover) .tab-close-button { display: none !important; }
+.tab-close-button { width: 18px !important; height: 18px !important; padding: 4px !important; border-radius: calc(var(--batou-radius) / 2) !important; }
+
+/* No separators, no hint lines, no tab shadow */
+.tabbrowser-tab::after, .tabbrowser-tab::before,
+#tabbrowser-arrowscrollbox::part(overflow-start-indicator),
+#tabbrowser-arrowscrollbox::part(overflow-end-indicator) { display: none !important; }
+.tab-context-line { display: none !important; }
+
+/* New-tab button and other tab strip buttons dimmed like bar icons */
+#TabsToolbar .toolbarbutton-1 { opacity: .7; }
+#TabsToolbar .toolbarbutton-1:hover { opacity: 1; }
+
+/* Context menus */
+menupopup, panel {
+  --panel-background: var(--batou-bg-dark) !important;
+  --panel-color: var(--batou-fg) !important;
+  --panel-border-color: var(--batou-border) !important;
+  --menuitem-hover-background-color: var(--batou-surface-hover) !important;
+  --menu-background-color: var(--batou-bg-dark) !important;
+  --menu-color: var(--batou-fg) !important;
+  --menu-border-color: var(--batou-border) !important;
+  --menuitem-hover-background-color: var(--batou-surface-hover) !important;
+}
+::selection { background-color: var(--batou-selection) !important; }
+
+/* ------------------------------------------------------------ rounding (= Hyprland) */
+:root {
+  --tab-border-radius: var(--batou-radius) !important;
+  --toolbarbutton-border-radius: var(--batou-radius) !important;
+  --toolbar-field-border-radius: var(--batou-radius) !important;
+  --arrowpanel-border-radius: var(--batou-radius) !important;
+  --panel-border-radius: var(--batou-radius) !important;
+  --border-radius-small: var(--batou-radius) !important;
+  --border-radius-medium: var(--batou-radius) !important;
+}
+.tab-background,
+#urlbar-background,
+#searchbar,
+.urlbarView-row-inner,
+.toolbarbutton-1 > .toolbarbutton-icon,
+.toolbarbutton-1 > .toolbarbutton-badge-stack,
+.toolbarbutton-1 > .toolbarbutton-text { border-radius: var(--batou-radius) !important; }
+menupopup, panel { --panel-border-radius: var(--batou-radius) !important; }
+menupopup menuitem, menupopup menu { border-radius: calc(var(--batou-radius) / 2) !important; }
+
+/* ------------------------------------------------------------ compact */
+:root {
+  --tab-min-height: 22px !important;
+  --tab-block-margin: 2px !important;
+  --toolbarbutton-outer-padding: 1px !important;
+  --toolbarbutton-inner-padding: 6px !important;
+  --urlbar-min-height: 28px !important;
+}
+#nav-bar { padding-block: 2px !important; }
+#TabsToolbar .toolbarbutton-1 { padding-inline: 1px !important; }
+.tabbrowser-tab { padding-inline: 2px !important; }
+.tab-content { padding-inline: 8px !important; }
+#urlbar-container, #search-container { padding-block: 2px !important; }
+#identity-box, #tracking-protection-icon-container { padding-inline: 4px !important; }
+
+/* Less noise */
+#urlbar .urlbar-input-box { font-size: 13px !important; }
+.titlebar-spacer[type="pre-tabs"],
+.titlebar-spacer[type="post-tabs"] { display: none !important; }
+#firefox-view-button { display: none !important; }
+
+/* ------------------------------------------------------------ bookmarks bar: thin */
+#PersonalToolbar {
+  --bookmark-block-padding: 1px !important;
+  min-height: 20px !important;
+  max-height: 20px !important;
+  padding-block: 0 !important;
+  padding-inline: 4px !important;
+  font-size: 11px !important;
+}
+#PersonalToolbar .toolbarbutton-1,
+#PlacesToolbarItems > .bookmark-item {
+  margin-block: 0 !important;
+  margin-inline: 0 1px !important;
+  padding-block: 1px !important;
+  padding-inline: 4px !important;
+  min-height: 0 !important;
+}
+#PlacesToolbarItems > .bookmark-item > .toolbarbutton-icon,
+#PersonalToolbar .toolbarbutton-1 > .toolbarbutton-icon {
+  width: 12px !important;
+  height: 12px !important;
+  padding: 0 !important;
+  margin-inline-end: 3px !important;
+}
+#PlacesToolbarItems > .bookmark-item > .toolbarbutton-text {
+  font-size: 11px !important;
+  margin-block: 0 !important;
+}
+
+/* ------------------------------------------------------------ context menus: compact */
+menupopup:not(.in-menulist) {
+  --menuitem-padding: 3px 8px !important;
+  --menu-separator-margin: 2px 6px !important;
+  --panel-padding: 3px !important;
+  font-size: 12px !important;
+}
+menupopup:not(.in-menulist) > menuitem,
+menupopup:not(.in-menulist) > menu {
+  padding-block: 3px !important;
+  padding-inline: 8px !important;
+  min-height: 0 !important;
+  margin-inline: 3px !important;
+}
+menupopup:not(.in-menulist) > menuseparator {
+  padding-block: 2px !important;
+  margin-block: 0 !important;
+}
+menupopup::part(content) { padding-block: 3px !important; }
+/* Icon row (back/reload/bookmark) at the top of the page menu */
+#context-navigation > .menuitem-iconic { padding-block: 2px !important; }
+#context-navigation { padding-block: 0 !important; }
+menupopup .menu-iconic-left, menupopup .menu-iconic-icon { width: 14px !important; height: 14px !important; }
+
+/* ------------------------------------------------------------ tabs: thinner (vertical) */
+#TabsToolbar, #tabbrowser-tabs, .tabbrowser-tab { min-height: 26px !important; max-height: 26px !important; }
+.tabbrowser-tab .tab-content { padding-block: 0 !important; }
+#TabsToolbar .toolbarbutton-1 { padding-block: 0 !important; }
+#TabsToolbar .toolbarbutton-1 > .toolbarbutton-icon,
+#TabsToolbar .toolbarbutton-1 > .toolbarbutton-badge-stack { padding: 4px !important; width: 22px !important; height: 22px !important; }
+
+/* ------------------------------------------------------------ Hyprbar buttons
+   Built by ~/.config/mozilla/firefox/batou-chrome/titlebar.uc.js at the end of the tab bar. Mirrors
+   ~/.config/hypr/modules/titlebars.lua: Nerd Font icons (restore / maximize / close), 20px buttons,
+   6px apart (bar_button_padding), 8px from the edge (bar_padding), transparent background,
+   close in rgb(e19e74), the others in rgb(a4a4a4). */
+#batou-hyprbar {
+  align-items: center;
+  gap: 6px;
+  padding-inline: 8px 8px;
+  -moz-window-dragging: no-drag;
+}
+.batou-hyprbar-button {
+  appearance: none !important;
+  width: 20px !important; height: 20px !important;
+  min-width: 20px !important; min-height: 20px !important;
+  padding: 0 !important; margin: 0 !important;
+  background: transparent !important;
+  color: #a4a4a4 !important;
+  -moz-window-dragging: no-drag;
+}
+.batou-hyprbar-button[action="close"] { color: #e19e74 !important; }
+.batou-hyprbar-button > .toolbarbutton-icon { display: none !important; }
+.batou-hyprbar-button > .toolbarbutton-text {
+  display: flex !important;
+  align-items: center; justify-content: center;
+  width: 20px; height: 20px;
+  padding: 0 !important; margin: 0 !important;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono", "Symbols Nerd Font" !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+.batou-hyprbar-button:hover { filter: brightness(1.25); }
+/* Firefox's own window buttons stay off (GTK button layout is ":") */
+.titlebar-buttonbox-container { display: none !important; }

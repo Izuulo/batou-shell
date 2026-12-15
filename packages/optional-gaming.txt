@@ -1,0 +1,8 @@
+# Installed only with --gaming. Needs the [multilib] repo enabled in
+# /etc/pacman.conf. lib32 GPU drivers (e.g. lib32-nvidia-utils or
+# lib32-vulkan-radeon) are hardware-specific: install the one for your GPU.
+steam
+gamemode
+lib32-gamemode
+gamescope
+lib32-pipewire

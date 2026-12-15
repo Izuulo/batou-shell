@@ -1,0 +1,6 @@
+# AUR packages for batou-shell (installed with paru).
+luciole-git
+yaru-icon-theme
+mpv-modernz
+mpv-thumbfast-git
+ttf-jost

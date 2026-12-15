@@ -1,0 +1,54 @@
+/* Firefox pages (new tab, about: pages) in Batou colors.
+   Websites stay untouched. Changes here need a Firefox restart. */
+@import url("batou-colors.css");
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"),
+  url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color: var(--batou-bg) !important;
+    --newtab-background-color-secondary: var(--batou-surface) !important;
+    --newtab-text-primary-color: var(--batou-fg) !important;
+    --newtab-text-secondary-color: var(--batou-fg-dim) !important;
+    --newtab-element-hover-color: var(--batou-surface-hover) !important;
+    --newtab-primary-action-background: var(--batou-accent) !important;
+    --newtab-border-radius: var(--batou-radius) !important;
+    --newtab-border-radius-medium: var(--batou-radius) !important;
+    --newtab-border-radius-large: var(--batou-radius) !important;
+    --border-radius-small: var(--batou-radius) !important;
+    --border-radius-medium: var(--batou-radius) !important;
+    background-color: var(--batou-bg) !important;
+    color: var(--batou-fg) !important;
+  }
+  .search-handoff-button, .search-wrapper input,
+  .top-site-outer .tile, .top-site-outer .top-site-icon {
+    border-radius: var(--batou-radius) !important;
+  }
+  .search-handoff-button, .search-wrapper input {
+    background-color: var(--batou-surface) !important;
+    color: var(--batou-fg) !important;
+    border: 1px solid var(--batou-border) !important;
+  }
+}
+
+/* Settings, add-ons, about:config etc. */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"),
+  url-prefix("about:config"), url-prefix("about:profiles"),
+  url-prefix("about:downloads"), url-prefix("about:support") {
+  :root {
+    --in-content-page-background: var(--batou-bg) !important;
+    --in-content-page-color: var(--batou-fg) !important;
+    --in-content-box-background: var(--batou-bg-dark) !important;
+    --in-content-box-border-color: var(--batou-border) !important;
+    --in-content-item-hover: var(--batou-surface-hover) !important;
+    --in-content-item-selected: var(--batou-selection) !important;
+    --in-content-primary-button-background: var(--batou-accent) !important;
+    --in-content-primary-button-text-color: var(--batou-on-accent) !important;
+    --background-color-canvas: var(--batou-bg) !important;
+    --background-color-box: var(--batou-bg-dark) !important;
+    --text-color: var(--batou-fg) !important;
+    --color-accent-primary: var(--batou-accent) !important;
+    --color-accent-primary-hover: var(--batou-accent-hover) !important;
+    --border-radius-small: var(--batou-radius) !important;
+    --border-radius-medium: var(--batou-radius) !important;
+  }
+}

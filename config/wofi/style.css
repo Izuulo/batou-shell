@@ -1,0 +1,64 @@
+/* Batou: same surface as the Quickshell bar popups and hypr-dock menus. */
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+}
+
+window {
+  background-color: rgba(34, 34, 32, 0.95);
+  border: 2px solid rgba(154, 148, 136, 0.93);
+  border-radius: 4px; /* = Hyprland decoration.rounding */
+}
+
+#outer-box {
+  padding: 10px;
+}
+
+#input {
+  background-color: #121212;
+  background-image: none;
+  color: #d8d4cc;
+  caret-color: #d8d4cc;
+  border: 1px solid #383735;
+  border-radius: 2px;
+  box-shadow: none;
+  outline: none;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+#input:focus {
+  border-color: #9a9488;
+}
+
+#input image {
+  color: #605d5b;
+}
+
+#scroll, #inner-box {
+  background-color: transparent;
+}
+
+#entry {
+  padding: 5px 8px;
+  border-radius: 2px;
+  background-color: transparent;
+}
+
+#entry #text {
+  color: #d8d4cc;
+  margin-left: 8px;
+}
+
+#entry:selected {
+  background-color: rgba(154, 148, 136, 0.32);
+  outline: none;
+}
+
+#entry:selected #text {
+  color: #f0ece4;
+}
+
+#entry image {
+  -gtk-icon-transform: none;
+}

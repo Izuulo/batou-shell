@@ -1,0 +1,2 @@
+# AUR, installed only with --gaming.
+protonup-qt

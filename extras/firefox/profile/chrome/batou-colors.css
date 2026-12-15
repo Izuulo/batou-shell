@@ -1,0 +1,26 @@
+/* Batou colors for Firefox (from the Batou theme's palette), imported by
+   userChrome.css and userContent.css. --batou-radius = Hyprland rounding. */
+:root {
+  --batou-mode: dark;
+  --batou-bg: #121212;
+  --batou-bg-dark: #121212;
+  --batou-bg-darker: #0c0c0c;
+  --batou-bg-light: #1a1a1e;
+  --batou-surface: #1e1e1e;
+  --batou-surface-hover: #262626;
+  --batou-surface-active: #2f2f2f;
+  --batou-border: #2c2c2c;
+  --batou-fg: #a4a4a4;
+  --batou-fg-dim: #b3adad;
+  --batou-fg-bright: #a4a4a4;
+  --batou-muted: #626a78;
+  --batou-accent: #605d5b;
+  --batou-accent-hover: #6a6866;
+  --batou-on-accent: #121212;
+  --batou-selection: #222228;
+  --batou-red: #e19e74;
+  --batou-yellow: #c6c4b0;
+  --batou-green: #a5a297;
+  --batou-blue: #605d5b;
+}
+:root { --batou-radius: 4px; --batou-titlebar: #1a1a1e; }

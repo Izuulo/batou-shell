@@ -1,0 +1,10 @@
+# Batou look for Luciole. Base config: Luciole never writes this file;
+# settings.toml (written by the Settings UI) overrides keys set here.
+schema_version = 1
+
+[browser]
+color_scheme = "auto"          # palette from colors.toml [colors]
+corner_radius_scale = 0.6      # one global scale: rows 7->~4px, buttons 6->~3.6px, dialogs 9->~5.4px (Hyprland rounding = 4)
+background_opacity = 0.9       # rgba(34,34,32,0.9) window bg; Hyprland blurs behind; menus/dialogs stay opaque
+density = "compact"
+use_ssd = true                 # let Hyprland/hyprbars draw the titlebar, no Luciole CSD

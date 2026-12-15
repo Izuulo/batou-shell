@@ -1,0 +1,54 @@
+# Batou look for zathura, same roles as ~/.config/luciole/colors.toml
+# surface #222220 @0.9 (Hyprland blurs behind), text #d8d4cc, accent #9a9488.
+
+set font                    "JetBrainsMono Nerd Font 9"
+set window-title-basename   true
+set guioptions              "s"          # statusbar only, no frame chrome
+set adjust-open             "best-fit"   # whole A4 page fills the window
+set page-padding            6            # = Hyprland gaps_out
+set scroll-page-aware       true
+set selection-clipboard     clipboard
+
+# surface
+set default-bg              "rgba(34,34,32,0.9)"
+set default-fg              "#d8d4cc"
+
+# statusbar / inputbar = surface_container_high
+set statusbar-bg            "#2c2b28"
+set statusbar-fg            "#d8d4cc"
+set statusbar-h-padding     8
+set statusbar-v-padding     4
+set inputbar-bg             "#2c2b28"
+set inputbar-fg             "#d8d4cc"
+
+# completion: rows on surface_container, group headers dim, selection = primary_container
+set completion-bg           "#262624"
+set completion-fg           "#d8d4cc"
+set completion-group-bg     "#1c1c1a"
+set completion-group-fg     "#8a8575"
+set completion-highlight-bg "#484641"
+set completion-highlight-fg "#f0ece4"
+
+# notifications
+set notification-bg         "#2c2b28"
+set notification-fg         "#d8d4cc"
+set notification-warning-bg "#2c2b28"
+set notification-warning-fg "#c6c4b0"
+set notification-error-bg   "#503c2f"
+set notification-error-fg   "#f0d8c8"
+
+# search highlights: primary, active hit = error (orange)
+set highlight-color         "rgba(154,148,136,0.45)"
+set highlight-fg            "#121212"
+set highlight-active-color  "rgba(225,158,116,0.55)"
+
+set index-bg                "#222220"
+set index-fg                "#d8d4cc"
+set index-active-bg         "#484641"
+set index-active-fg         "#f0ece4"
+
+# pages in the palette (toggle with Ctrl+r)
+set recolor                 true
+set recolor-keephue         true
+set recolor-darkcolor       "#d8d4cc"
+set recolor-lightcolor      "#222220"

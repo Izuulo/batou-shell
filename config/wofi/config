@@ -1,0 +1,13 @@
+# Launcher for the bar's logo button (Batou look, see style.css).
+mode=drun
+width=520
+height=420
+location=center
+prompt=
+insensitive=true
+allow_images=true
+image_size=20
+no_actions=true
+hide_scroll=true
+matching=fuzzy
+term=kitty
