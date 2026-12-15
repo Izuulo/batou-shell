@@ -42,6 +42,11 @@ the Hyprland windows.
 - Hyprland (Lua config, split into `config/hypr/modules/*.lua`) with
   hyprbars titlebars and hyprexpo overview
 - 3 workspaces per monitor, Super+scroll cycles them on the focused monitor
+- Ultrawide-aware tiling: on a 21:9 (or any wider than 2:1) monitor, a lone
+  tiled window is centred at 16:9 instead of stretching edge to edge; as soon
+  as a second window opens, they tile across the full width again. The ratio
+  accounts for the hyprbars titlebar, Firefox (no titlebar) gets its own,
+  and 16:9 monitors are left alone
 - Idle like Windows: screens turn off after 10 minutes, no dimming, no
   suspend, no auto-lock; fullscreen video and games keep them on
 - hyprlock lock screen (Super+L)
@@ -141,6 +146,10 @@ What the installer does:
   should start hidden in the tray workspace: `modules/livetray.lua`
 - Colours and geometry of the shell: `config/quickshell/Theme.qml`
 - Idle timeout: `config/hypr/hypridle.conf`
+- Ultrawide single-window centring: `config/hypr/modules/looknfeel.lua`
+  (`ULTRAWIDE_CENTER = false` to let a lone window fill the screen; the
+  `RATIO_*` values set its shape, `NO_TITLEBAR_CLASSES` lists apps without
+  a hyprbars titlebar)
 
 ## Notes
 
