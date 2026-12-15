@@ -30,6 +30,10 @@ the Hyprland windows.
   notification centre, power menu
 - Volume mixer: output/input devices, mic, per-application volume, scroll on
   the icon to change volume
+- Media flyout on the bar's now-playing widget: cover, seek bar, transport,
+  shuffle/loop, player switcher, the player's own volume and the output
+  device. Default mouse bindings: left = flyout, right = play/pause,
+  middle = next output device, scroll = the player's app volume
 - Dock with window previews and pinned apps
 - App menu with a reorderable favourites grid (Windows 11 style) and a runner
   with fuzzy search, calculator and power mode
@@ -145,6 +149,9 @@ What the installer does:
 - Your own binds and apps: `config/hypr/modules/bindings.lua`; apps that
   should start hidden in the tray workspace: `modules/livetray.lua`
 - Colours and geometry of the shell: `config/quickshell/Theme.qml`
+- Mouse bindings of the media widget: `config/quickshell/MediaConfig.qml`;
+  players whose automatic track changes skip the OSD (Firefox by default):
+  `quietPlayers` in `config/quickshell/osd/Osd.qml`
 - Idle timeout: `config/hypr/hypridle.conf`
 - Ultrawide single-window centring: `config/hypr/modules/looknfeel.lua`
   (`ULTRAWIDE_CENTER = false` to let a lone window fill the screen; the

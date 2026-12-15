@@ -16,6 +16,9 @@ Scope {
 
   // --- settings --------------------------------------------------------------
   property bool showMedia: true          // track-change OSD (Mpris)
+  // Players whose automatic track changes are not shown (Firefox switches
+  // media between tabs/videos on its own). Media keys still show them.
+  property var quietPlayers: ["firefox"]
   property bool showLayout: true
   property bool showLockKeys: true
   property int timeout: 1500
@@ -221,6 +224,12 @@ Scope {
           dim: !p.isPlaying })
   }
   property var trackKeys: ({})
+  // Time of the last media-key action (IPC playPause/next/previous).
+  property real explicitAt: 0
+  function isQuiet(p) {
+    const names = [p.desktopEntry, p.identity, p.dbusName].filter(n => n).map(n => n.toLowerCase())
+    return quietPlayers.some(q => names.some(n => n.indexOf(q) >= 0))
+  }
   property var pendingPlayer: null
   Timer { id: trackSettle; interval: 150; onTriggered: root.showTrack(root.pendingPlayer) }
   Instantiator {
@@ -236,6 +245,7 @@ Scope {
         root.trackKeys[p.dbusName] = key
         if (!root.showMedia || !root.armed || old === undefined || old === key || !p.trackTitle) return
         if (p.playbackState !== MprisPlaybackState.Playing && p !== root.player) return
+        if (root.isQuiet(p) && Date.now() - root.explicitAt > 3000) return
         root.pendingPlayer = p
         trackSettle.restart()
       }
@@ -306,9 +316,9 @@ Scope {
     function toggleMicMute(): void { if (root.source && root.source.audio) { root.source.audio.muted = !root.source.audio.muted; root.showMic() } }
 
     // media (Mpris; replaces playerctl)
-    function playPause(): void { const p = root.player; if (p && p.canTogglePlaying) { p.togglePlaying(); root.pendingPlayer = p; trackSettle.restart() } }
-    function next(): void { const p = root.player; if (p && p.canGoNext) p.next() }
-    function previous(): void { const p = root.player; if (p && p.canGoPrevious) p.previous() }
+    function playPause(): void { const p = root.player; root.explicitAt = Date.now(); if (p && p.canTogglePlaying) { p.togglePlaying(); root.pendingPlayer = p; trackSettle.restart() } }
+    function next(): void { const p = root.player; root.explicitAt = Date.now(); if (p && p.canGoNext) p.next() }
+    function previous(): void { const p = root.player; root.explicitAt = Date.now(); if (p && p.canGoPrevious) p.previous() }
     function nowPlaying(): void { root.showTrack(root.player) }
 
     // brightness
