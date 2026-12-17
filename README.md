@@ -23,6 +23,15 @@ the Hyprland windows.
 | ![Power menu](screenshots/power.png) | |
 | Power menu (Super+Escape) | |
 
+**Bar flyouts**
+
+| | | |
+|---|---|---|
+| ![Calendar](screenshots/flyouts/calendar.png) | ![Media](screenshots/flyouts/media.png) | ![Claude usage](screenshots/flyouts/claude.png) |
+| Calendar | Media player | Claude usage limits |
+| ![Volume mixer](screenshots/flyouts/volume.png) | ![Bluetooth](screenshots/flyouts/bluetooth.png) | ![Power](screenshots/flyouts/power.png) |
+| Volume mixer | Bluetooth | Power menu |
+
 
 ## What you get
 
@@ -211,7 +220,7 @@ also the plugin checkouts in `~/.config/omarchy/plugins` and
 - NVIDIA: works with `nvidia-open`; the NVIDIA environment variables in
   `config/hypr/hyprland.lua` are only applied when the driver is loaded. Install
   `libva-nvidia-driver` for hardware video decoding.
-- The screenshots were taken on a 3440×1440 ultrawide (scaled to 2560 wide); the bar's now-playing title is blurred.
+- The screenshots were taken on a 3440×1440 ultrawide (scaled to 2560 wide); personal details are blurred.
 
 ## Credits
 
