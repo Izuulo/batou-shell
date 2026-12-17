@@ -64,16 +64,19 @@ the Hyprland windows.
 **Desktop**
 - Hyprland (Lua config, split into `config/hypr/modules/*.lua`) with
   hyprbars titlebars
-- Exposé (Super+Tab): macOS-style overview of every open window as a live
+- [Exposé](https://github.com/kristofferr/omarchy-expose) by Kristoffer Risanger
+  (Super+Tab): macOS-style overview of every open window as a live
   preview; type to search, Space to Quick Look, Enter to launch. Top-left hot
   corner and 4-finger swipe up/down too
-- Switch Magic (Alt+Tab family): window switcher with views per scope — all
+- [Switch Magic](https://github.com/renanmt/switch-magic) by Renan Tonheiro
+  (Alt+Tab family): window switcher with views per scope — all
   workspaces (Alt+Tab, grid), this monitor (Alt+Shift+Tab, fan), current
   workspace (Ctrl+Alt+Tab), workspaces (Alt+Super+Tab); restyled with Batou
   views
 - Exposé and Switch Magic are Omarchy shell plugins, run without Omarchy by a
   small separate Quickshell host (`local/share/omarchy-plugins-shell`) that
-  matches them to the bar's colours, font, borders and radius
+  matches them to the bar's colours, font, borders and radius. All credit for
+  the plugins goes to their authors, see [Credits](#credits)
 - Power menus also offer "Reboot to Windows" (one-shot UEFI boot entry, for
   dual boot) and "Reboot to UEFI"
 - 3 workspaces per monitor, Super+scroll cycles them on the focused monitor
@@ -226,11 +229,18 @@ also the plugin checkouts in `~/.config/omarchy/plugins` and
 
 - Colour palette and base theme: [Batou for Omarchy](https://github.com/HANCORE-linux/omarchy-batou-theme)
   by HANCORE (MIT), vendored in `local/share/themes-batou`
-- [Exposé for Omarchy](https://github.com/kristofferr/omarchy-expose)
-  (`expose.window-overview`) by Kristoffer Risanger (MIT), fetched by the
-  installer
-- [Switch Magic](https://github.com/renanmt/switch-magic)
-  (`renanmt.switch-magic`) by Renan Tonheiro (MIT), fetched by the installer
+- **Exposé** (Super+Tab), plugin `expose.window-overview`:
+  [kristofferr/omarchy-expose](https://github.com/kristofferr/omarchy-expose)
+  by [Kristoffer Risanger](https://github.com/kristofferR) (MIT), with contributions from
+  its community. It is based on [Bird's Eye](https://github.com/harel/omarchy-birdseye)
+  by [Harel Malka](https://github.com/harel) (MIT), and the idea comes from Apple's
+  Exposé / Mission Control on macOS. Fetched by the installer at a pinned commit;
+  batou-shell only restyles it (`patch-plugins.py`, plugin settings).
+- **Switch Magic** (Alt+Tab family), plugin `renanmt.switch-magic`:
+  [renanmt/switch-magic](https://github.com/renanmt/switch-magic)
+  by [Renan Tonheiro](https://github.com/renanmt) (MIT), with contributions from
+  its community. Fetched by the installer at a pinned commit; batou-shell only
+  restyles it (`patch-plugins.py`, custom "Batou" views).
 - Omarchy shell `Commons/` and `Ui/` from [Omarchy](https://github.com/basecamp/omarchy)
   by Basecamp (MIT), vendored in `local/share/omarchy-plugins-shell`
   (`LICENSE.omarchy`)
