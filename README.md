@@ -12,14 +12,16 @@ the Hyprland windows.
 
 | | |
 |---|---|
-| ![Terminal and file manager](screenshots/apps.png) | ![App menu](screenshots/appmenu.png) |
-| kitty with fastfetch, Luciole | App menu with favourites grid |
-| ![Runner](screenshots/runner.png) | ![Clipboard history](screenshots/clipboard.png) |
-| Runner: window switcher (`@`) | Clipboard history (Super+Shift+V) |
-| ![Notifications](screenshots/notifications.png) | ![Dock preview](screenshots/dock.png) |
-| Notifications | Dock window preview |
-| ![Calculator](screenshots/runner-calc.png) | ![zathura](screenshots/zathura.png) |
-| Runner: calculator (`=`) | zathura |
+| ![Files](screenshots/files.png) | ![Clean desktop](screenshots/clean.png) |
+| Luciole file manager, cbonsai | Wallpaper, bar and dock |
+| ![App menu](screenshots/appmenu.png) | ![Runner](screenshots/runner.png) |
+| App menu with favourites grid | Runner (Super+Space) |
+| ![Exposé](screenshots/expose.png) | ![Switch Magic](screenshots/switch-magic.png) |
+| Exposé window overview (Super+Tab) | Switch Magic, current workspace (Ctrl+Alt+Tab) |
+| ![Switch Magic spaces](screenshots/switch-magic-spaces.png) | ![Switch Magic fan](screenshots/switch-magic-fan.png) |
+| Switch Magic, workspaces (Alt+Super+Tab) | Switch Magic, this monitor (Alt+Shift+Tab) |
+| ![Power menu](screenshots/power.png) | |
+| Power menu (Super+Escape) | |
 
 
 ## What you get
@@ -209,7 +211,7 @@ also the plugin checkouts in `~/.config/omarchy/plugins` and
 - NVIDIA: works with `nvidia-open`; the NVIDIA environment variables in
   `config/hypr/hyprland.lua` are only applied when the driver is loaded. Install
   `libva-nvidia-driver` for hardware video decoding.
-- The screenshots were taken in a demo session at 1920×1080.
+- The screenshots were taken on a 3440×1440 ultrawide (scaled to 2560 wide); the bar's now-playing title is blurred.
 
 ## Credits
 
