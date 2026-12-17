@@ -169,6 +169,11 @@ Scope {
       cmd: "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'" },
     { key: "power:reboot", title: "Reboot", glyph: Theme.glyph(0xF0709),
       kw: "restart reboot power", cmd: "systemctl reboot", confirm: true },
+    // One-shot UEFI BootNext to Windows Boot Manager, BootOrder untouched.
+    { key: "power:windows", title: "Reboot to Windows", glyph: Theme.glyph(0xF05B3),
+      kw: "windows reboot restart dual boot power", cmd: "sudo -n /usr/local/bin/reboot-to-windows", confirm: true },
+    { key: "power:uefi", title: "Reboot to UEFI", glyph: Theme.glyph(0xF061A),
+      kw: "uefi bios firmware setup reboot restart power", cmd: "systemctl reboot --firmware-setup", confirm: true },
     { key: "power:shutdown", title: "Shut down", glyph: "",
       kw: "shutdown shut down poweroff power off halt", cmd: "systemctl poweroff", confirm: true }
   ]

@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Claude subscription usage limits as normalized JSON (for the Quickshell bar).
+
+Reads the Claude Code OAuth token from ~/.claude/.credentials.json and calls
+GET https://api.anthropic.com/api/oauth/usage. The token never leaves this
+process: it is not printed, logged or cached. The token is never refreshed
+here (that would rotate Claude Code's refresh token); an expired token is
+reported as error kind "expired" and Claude Code refreshes it on next use.
+
+Always prints one JSON object and exits 0:
+  {ok, error, error_kind, fetched_at, limits:[...], extra, breakdown, meter, stale}
+A result younger than 60 s is served from cache without an API call; after
+HTTP 429 no call is made until Retry-After (default 5 min) has passed.
+On failure, the last good result from ~/.cache/claude-usage/last.json is
+returned under "stale" (it holds usage numbers only, no credentials).
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime
+
+CREDS = os.path.expanduser("~/.claude/.credentials.json")
+CACHE_DIR = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "claude-usage")
+CACHE = os.path.join(CACHE_DIR, "last.json")
+BACKOFF = os.path.join(CACHE_DIR, "backoff")   # epoch seconds; no API calls before this
+FRESH_S = 60                                     # reuse a result younger than this
+URL = "https://api.anthropic.com/api/oauth/usage"
+
+# Legacy top-level windows, used only when the "limits" array is missing.
+LEGACY = [
+    ("five_hour", "session", "5-hour session"),
+    ("seven_day", "weekly_all", "Weekly · all models"),
+    ("seven_day_opus", "weekly_opus", "Weekly · Opus"),
+    ("seven_day_sonnet", "weekly_sonnet", "Weekly · Sonnet"),
+    ("seven_day_oauth_apps", "weekly_oauth_apps", "Weekly · OAuth apps"),
+    ("seven_day_cowork", "weekly_cowork", "Weekly · Cowork"),
+]
+
+
+def ms(iso):
+    if not iso:
+        return None
+    try:
+        return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() * 1000)
+    except ValueError:
+        return None
+
+
+def num(v):
+    return float(v) if isinstance(v, (int, float)) else None
+
+
+def label_for(l):
+    kind = l.get("kind") or ""
+    if kind == "session":
+        return "5-hour session"
+    if kind == "weekly_all":
+        return "Weekly · all models"
+    scope = l.get("scope") or {}
+    parts = []
+    for k in ("model", "surface"):
+        s = scope.get(k)
+        if isinstance(s, dict):
+            parts.append(s.get("display_name") or s.get("id") or "")
+        elif isinstance(s, str):
+            parts.append(s)
+    name = " ".join(p for p in parts if p) or l.get("scope_key") or kind.replace("_", " ")
+    prefix = "Weekly" if l.get("group") == "weekly" else (l.get("group") or "Limit").capitalize()
+    return f"{prefix} · {name}"
+
+
+def normalize(d):
+    limits = []
+    if isinstance(d.get("limits"), list) and d["limits"]:
+        for l in d["limits"]:
+            if not isinstance(l, dict):
+                continue
+            pct = num(l.get("percent_precise"))
+            if pct is None:
+                pct = num(l.get("percent"))
+            limits.append({
+                "key": l.get("scope_key") or l.get("kind") or "",
+                "kind": l.get("kind") or "",
+                "group": l.get("group") or "",
+                "label": label_for(l),
+                "percent": pct or 0.0,
+                "resets_at": ms(l.get("resets_at")),
+                "severity": l.get("severity") or "normal",
+                "active": bool(l.get("is_active")),
+            })
+    else:
+        for key, kind, label in LEGACY:
+            w = d.get(key)
+            if not isinstance(w, dict):
+                continue
+            pct = num(w.get("utilization_precise"))
+            if pct is None:
+                pct = num(w.get("utilization"))
+            limits.append({"key": key, "kind": kind, "group": "session" if kind == "session" else "weekly",
+                           "label": label, "percent": pct or 0.0, "resets_at": ms(w.get("resets_at")),
+                           "severity": "normal", "active": False})
+
+    extra = None
+    e = d.get("extra_usage")
+    if isinstance(e, dict):
+        dp = e.get("decimal_places")
+        scale = 10 ** dp if isinstance(dp, int) else 1
+        used, lim = num(e.get("used_credits")), num(e.get("monthly_limit"))
+        extra = {
+            "enabled": bool(e.get("is_enabled")),
+            "used": used / scale if used is not None else None,
+            "limit": lim / scale if lim is not None else None,
+            "percent": num(e.get("utilization")),
+            "currency": e.get("currency") or "",
+            "limit_reached": bool(e.get("spend_limit_reached")),
+            "disabled_reason": e.get("disabled_reason"),
+        }
+
+    breakdown = []
+    b = d.get("seven_day_breakdown")
+    if isinstance(b, dict):
+        for r in b.get("rows") or []:
+            if isinstance(r, dict):
+                breakdown.append({"label": r.get("display_name") or r.get("key") or "",
+                                  "percent_of_limit": num(r.get("percent_of_limit")) or 0.0})
+
+    m = d.get("meter") if isinstance(d.get("meter"), dict) else {}
+    meter = {"warning": num(m.get("warning")) or 75.0, "critical": num(m.get("critical")) or 90.0}
+    return {"limits": limits, "extra": extra, "breakdown": breakdown, "meter": meter}
+
+
+def load_cache():
+    try:
+        with open(CACHE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def save_cache(out):
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        tmp = CACHE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(out, f)
+        os.replace(tmp, CACHE)
+    except OSError:
+        pass
+
+
+def set_backoff(seconds):
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        with open(BACKOFF, "w") as f:
+            f.write(str(int(time.time() + seconds)))
+    except OSError:
+        pass
+
+
+def backoff_left():
+    try:
+        with open(BACKOFF) as f:
+            return int(f.read().strip()) - time.time()
+    except (OSError, ValueError):
+        return 0
+
+
+def fail(kind, msg):
+    print(json.dumps({"ok": False, "error_kind": kind, "error": msg,
+                      "fetched_at": None, "stale": load_cache()}))
+    sys.exit(0)
+
+
+def main():
+    cached = load_cache()
+    if cached and cached.get("fetched_at") and time.time() - cached["fetched_at"] / 1000 < FRESH_S:
+        print(json.dumps(cached))
+        return
+    left = backoff_left()
+    if left > 0:
+        fail("http", f"rate limited – retry in {int(left // 60) + 1} min")
+
+    try:
+        with open(CREDS) as f:
+            oauth = json.load(f).get("claudeAiOauth") or {}
+    except (OSError, ValueError):
+        fail("auth", "no Claude Code credentials – run claude")
+    token = oauth.get("accessToken")
+    if not token:
+        fail("auth", "not logged in – run claude")
+    exp = oauth.get("expiresAt")
+    if isinstance(exp, (int, float)) and exp / 1000 < time.time():
+        fail("expired", "token expired – run claude")
+
+    req = urllib.request.Request(URL, headers={
+        "Authorization": "Bearer " + token,
+        "anthropic-beta": "oauth-2025-04-20",
+        "Accept": "application/json",
+        "User-Agent": "claude-usage-bar/1.0",
+    })
+    del token
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            fail("expired", "token expired – run claude")
+        if e.code == 403:
+            fail("auth", "access denied (HTTP 403)")
+        if e.code == 429:
+            try:
+                wait = max(60, min(3600, int(e.headers.get("Retry-After") or 300)))
+            except ValueError:
+                wait = 300
+            set_backoff(wait)
+            fail("http", "rate limited (HTTP 429)")
+        fail("http", f"HTTP {e.code}")
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        reason = getattr(e, "reason", e)
+        fail("network", f"network error: {reason}"[:120])
+    except ValueError:
+        fail("parse", "bad JSON from API")
+
+    if not isinstance(data, dict):
+        fail("parse", "unexpected API response")
+    out = {"ok": True, "error": None, "error_kind": None, "fetched_at": int(time.time() * 1000)}
+    out.update(normalize(data))
+    if not out["limits"]:
+        fail("parse", "no limits in API response")
+    save_cache(out)
+    try:
+        os.remove(BACKOFF)
+    except OSError:
+        pass
+    print(json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()

@@ -41,6 +41,17 @@ BarButton {
         onTriggered: root.run("systemctl reboot")
       }
       MenuItem {
+        icon: Theme.glyph(0xF05B3)
+        text: "Reboot to Windows"
+        // One-shot UEFI BootNext to Windows Boot Manager, BootOrder untouched.
+        onTriggered: root.run("sudo -n /usr/local/bin/reboot-to-windows")
+      }
+      MenuItem {
+        icon: Theme.glyph(0xF061A)
+        text: "Reboot to UEFI"
+        onTriggered: root.run("systemctl reboot --firmware-setup")
+      }
+      MenuItem {
         icon: ""
         text: "Shut down"
         onTriggered: root.run("systemctl poweroff")

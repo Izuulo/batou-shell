@@ -129,3 +129,25 @@ end)
 hl.on("window.destroy", function(window)
   if window and window.class == "swayimg" then image_sizes[window.pid] = nil end
 end)
+
+-- Steam client: every Steam window (library, friends, settings, dialogs) floats.
+-- Games are not matched: Proton/Steam games use class steam_app_<id> or their own class.
+hl.window_rule({
+  name = "float-steam",
+  match = { class = "^steam$" },
+  float = true,
+})
+
+-- Claude desktop app always floats.
+hl.window_rule({
+  name = "float-claude-desktop",
+  match = { class = "^com\\.anthropic\\.Claude$" },
+  float = true,
+})
+
+-- ProtonUp-Qt always floats.
+hl.window_rule({
+  name = "float-protonup-qt",
+  match = { class = "^(net\\.davidotek\\.pupgui2|protonup-qt)$" },
+  float = true,
+})

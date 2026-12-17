@@ -24,9 +24,15 @@ LINK=0
 
 HYPRPM_REPOS=(
   "https://github.com/hyprwm/hyprland-plugins"
-  "https://github.com/sandwichfarm/hyprexpo"
 )
-HYPRPM_PLUGINS=(hyprbars hyprexpo)
+HYPRPM_PLUGINS=(hyprbars)
+
+# Omarchy shell plugins hosted by local/share/omarchy-plugins-shell:
+# id|upstream|pinned commit. patch-plugins.py is written against these commits.
+OMARCHY_PLUGINS=(
+  "expose.window-overview|https://github.com/kristofferr/omarchy-expose|ca5aeffde7c42871b9686a5369d6fd44d414080d"
+  "renanmt.switch-magic|https://github.com/renanmt/switch-magic|936b6a311ec1706fe61aa43d76a90f3e6a6c5d28"
+)
 
 # ---------------------------------------------------------------- output ----
 if [[ -t 1 ]]; then
@@ -408,8 +414,9 @@ apply_gsettings() {
   run gsettings set "$schema" font-name 'Noto Sans 10'
   run gsettings set "$schema" document-font-name 'Noto Sans 10'
   run gsettings set "$schema" monospace-font-name 'JetBrainsMono Nerd Font 10'
+  run gsettings set "$schema" cursor-theme 'macOS'
   run gsettings set "$schema" cursor-size 24
-  ok "dark GTK theme, Yaru icons, Noto Sans / JetBrainsMono fonts"
+  ok "dark GTK theme, Yaru icons, macOS cursor, Noto Sans / JetBrainsMono fonts"
 }
 
 apply_flatpak() {
@@ -426,7 +433,7 @@ apply_flatpak() {
 }
 
 setup_hyprpm() {
-  step "Hyprland plugins (hyprbars, hyprexpo)"
+  step "Hyprland plugins (hyprbars)"
   if ! have hyprpm; then warn "hyprpm not installed; skipped"; return 0; fi
   if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
     warn "not running inside Hyprland; after your first login run:"
@@ -453,8 +460,97 @@ setup_hyprpm() {
   run hyprpm reload || true
 }
 
+# Exposé and Switch Magic: clone the plugins into ~/.config/omarchy/plugins at
+# the pinned commits, then apply the Batou patches. Existing checkouts are left
+# where they are (patching is idempotent and reports what no longer matches).
+setup_omarchy_plugins() {
+  step "Omarchy shell plugins (Exposé, Switch Magic)"
+  local dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins"
+  local host="$HOME/.local/share/omarchy-plugins-shell"
+  local entry id url rev dst cur
+  if ! have git; then warn "git not installed; Exposé and Switch Magic skipped"; return 0; fi
+  for entry in "${OMARCHY_PLUGINS[@]}"; do
+    IFS='|' read -r id url rev <<<"$entry"
+    dst="$dir/$id"
+    if [[ -d "$dst/.git" ]]; then
+      cur="$(git -C "$dst" rev-parse HEAD 2>/dev/null || true)"
+      if [[ "$cur" == "$rev" ]]; then
+        ok "$id already at ${rev:0:7}"
+      else
+        info "$id is at ${cur:0:7} (tested: ${rev:0:7}); left as it is"
+      fi
+      continue
+    elif [[ -e "$dst" ]]; then
+      warn "$dst exists but is not a git checkout; left alone"
+      continue
+    fi
+    if run git clone --quiet "$url" "$dst" &&
+       run git -C "$dst" -c advice.detachedHead=false checkout --quiet "$rev"; then
+      ok "$id (${rev:0:7}) from $url"
+    else
+      warn "could not fetch $id from $url"
+    fi
+  done
+  if [[ -f "$host/patch-plugins.py" || $DRY_RUN -eq 1 ]]; then
+    local out=/dev/null
+    ((DRY_RUN)) && out=/dev/stdout
+    if run python3 "$host/patch-plugins.py" >"$out"; then
+      ok "Batou patches applied"
+    else
+      warn "patch-plugins.py could not apply every patch (plugin changed upstream?); run it by hand to see which"
+    fi
+  fi
+
+  # Exposé draws the wallpaper from Omarchy's "current background" link.
+  local link="$HOME/.local/state/omarchy/current/background"
+  local wall="$HOME/.local/share/wallpapers/batou/arch-copper.png"
+  if [[ ! -e "$link" && ! -L "$link" ]]; then
+    if ((DRY_RUN)); then
+      printf '  %s[dry-run]%s link ~/%s -> %s\n' "$C_DIM" "$C_RESET" "${link#"$HOME"/}" "${wall/#$HOME/\~}"
+    else
+      mkdir -p "$(dirname "$link")"
+      ln -s "$wall" "$link"
+      record "$link"
+      ok "Exposé wallpaper linked to the Batou wallpaper"
+    fi
+  fi
+  info "starts with Hyprland (modules/omarchy-plugins.lua); settings: ~/.config/omarchy/shell.json"
+}
+
 # -------------------------------------------------------------- services ----
+# Dual boot only: "Reboot to Windows" in the power menus runs
+# sudo -n /usr/local/bin/reboot-to-windows (one-shot UEFI BootNext).
+install_reboot_to_windows() {
+  [[ -f "$REPO/system/reboot-to-windows" ]] || return 0
+  have efibootmgr || return 0
+  if ! grep -qiE '^Boot[0-9A-F]{4}\*? .*Windows.*Boot Manager' <<<"$(efibootmgr 2>/dev/null || true)"; then
+    info "no Windows boot entry found; the power menus' \"Reboot to Windows\" will do nothing"
+    return 0
+  fi
+  local dst=/usr/local/bin/reboot-to-windows rule=/etc/sudoers.d/reboot-to-windows
+  if [[ -f "$dst" ]] && cmp -s "$REPO/system/reboot-to-windows" "$dst" && sudo -n test -f "$rule" 2>/dev/null; then
+    ok "reboot-to-windows up to date"; return 0
+  fi
+  ask "Windows boot entry found. Install reboot-to-windows for the power menu (passwordless via sudoers)?" || return 0
+  run sudo install -Dm755 "$REPO/system/reboot-to-windows" "$dst"
+  if ((DRY_RUN)); then
+    printf '  %s[dry-run]%s write %s: %s ALL=(root) NOPASSWD: %s\n' "$C_DIM" "$C_RESET" "$rule" "$USER" "$dst"
+    return 0
+  fi
+  local tmp
+  tmp="$(mktemp)"
+  printf '%s ALL=(root) NOPASSWD: %s\n' "$USER" "$dst" >"$tmp"
+  if sudo visudo -cqf "$tmp"; then
+    sudo install -Dm440 "$tmp" "$rule"
+    ok "reboot-to-windows installed"
+  else
+    warn "sudoers rule failed validation; not installed"
+  fi
+  rm -f "$tmp"
+}
+
 install_system_files() {
+  install_reboot_to_windows
   [[ -f "$REPO/system/reflector.conf" ]] || return 0
   local dst=/etc/xdg/reflector/reflector.conf
   if [[ -f "$dst" ]] && cmp -s "$REPO/system/reflector.conf" "$dst"; then
@@ -517,6 +613,7 @@ main() {
   apply_flatpak
   enable_services
   setup_hyprpm
+  setup_omarchy_plugins
   firefox_hint
 
   # A run that changed nothing leaves no backup behind.

@@ -26,7 +26,7 @@ BarButton {
   minWidth: 0
   scrollable: true
   active: popup.visible
-  icon: muted || vol <= 0 ? "" : vol >= 0.67 ? "" : vol >= 0.34 ? "" : ""
+  icon: muted || vol <= 0 ? Theme.glyph(0xF075F) : vol >= 0.67 ? Theme.glyph(0xF057E) : vol >= 0.34 ? Theme.glyph(0xF0580) : Theme.glyph(0xF057F)
   text: ready ? Math.round(vol * 100) + "%" : ""
   color: muted ? Theme.faint : Theme.text
 
@@ -69,13 +69,13 @@ BarButton {
 
       // Output
       MixerHeader { label: "Output"; value: root.muted ? "muted" : Math.round(root.vol * 100) + "%" }
-      MixerVolRow { node: root.sink; onGlyph: ""; offGlyph: "" }
+      MixerVolRow { node: root.sink; onGlyph: Theme.glyph(0xF057E); offGlyph: Theme.glyph(0xF075F) }
       Item { width: 1; height: 2 }
       Repeater {
         model: root.sinks
         MenuItem {
           required property var modelData
-          icon: root.sink && modelData.id === root.sink.id ? "" : ""
+          icon: root.sink && modelData.id === root.sink.id ? Theme.glyph(0xF043E) : Theme.glyph(0xF043D)
           text: root.nodeName(modelData)
           highlighted: root.sink !== null && modelData.id === root.sink.id
           onTriggered: Pipewire.preferredDefaultAudioSink = modelData
@@ -100,7 +100,7 @@ BarButton {
         model: root.sources
         MenuItem {
           required property var modelData
-          icon: root.source && modelData.id === root.source.id ? "" : ""
+          icon: root.source && modelData.id === root.source.id ? Theme.glyph(0xF043E) : Theme.glyph(0xF043D)
           text: root.nodeName(modelData)
           highlighted: root.source !== null && modelData.id === root.source.id
           onTriggered: Pipewire.preferredDefaultAudioSource = modelData
@@ -150,13 +150,13 @@ BarButton {
               font.pixelSize: Theme.smallSize
             }
           }
-          MixerVolRow { node: app.modelData; onGlyph: ""; offGlyph: "" }
+          MixerVolRow { node: app.modelData; onGlyph: Theme.glyph(0xF057E); offGlyph: Theme.glyph(0xF075F) }
         }
       }
 
       MixerSep {}
       MenuItem {
-        icon: ""
+        icon: Theme.glyph(0xF0493)
         text: "Sound settings…"
         onTriggered: { popup.visible = false; Quickshell.execDetached(["pavucontrol"]) }
       }

@@ -8,7 +8,7 @@ import qs.idle
 // One bar per screen. Layout:
 //   left   logo · live tray · workspaces · window title
 //   center clock (centred) · media
-//   right  tray · bluetooth · network · volume · cpu · memory · power
+//   right  tray · claude usage · bluetooth · network · volume · capture · caffeine · notifications · power
 PanelWindow {
   id: bar
   required property var modelData
@@ -78,17 +78,10 @@ PanelWindow {
           lineHeight: 10
           lineColor: "#1fbcb9b2"   // #bcb9b2 at 12 %
         }
+        ClaudeUsage {}
         BluetoothButton {}
         NetworkButton {}
         Volume {}
-        Stat {
-          icon: Theme.glyph(0xF035B)
-          value: SysStats.cpu
-        }
-        Stat {
-          icon: ""
-          value: SysStats.mem
-        }
         CaptureButton {}
         CaffeineButton { window: bar }
         NotifButton {}

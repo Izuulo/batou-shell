@@ -118,7 +118,7 @@ hl.config({
         hover_icon_on_border = true,
 
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-        allow_tearing = false,
+        allow_tearing = true,
 
         layout = "dwindle",
     },
@@ -225,7 +225,9 @@ hl.config({
 hl.config({
     misc = {
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        vrr = 0,                         -- VRR off
+        enable_anr_dialog = false,       -- no not-responding popups during shader compiles
+        disable_hyprland_logo   = true,  -- If true disables the random hyprland logo / anime girl background. :(
     },
 })
 
@@ -391,6 +393,6 @@ hl.window_rule({
 
 -- The Batou desktop: ~/.config/hypr/modules/*.lua.
 -- Loaded last so they override the defaults above.
-for _, name in ipairs({ "monitors", "input", "theme", "appearance","looknfeel", "titlebars", "bindings", "livetray", "expose", "bar", "workspaces", "osd", "floaters", "idle", "audio", "polkit", "automount", "clipboard" }) do
+for _, name in ipairs({ "monitors", "input", "theme", "appearance","looknfeel", "titlebars", "bindings", "livetray", "expose", "bar", "workspaces", "osd", "floaters", "idle", "audio", "polkit", "automount", "clipboard", "omarchy-plugins", "80-hyprland-gaming" }) do
     dofile(os.getenv("HOME") .. "/.config/hypr/modules/" .. name .. ".lua")
 end

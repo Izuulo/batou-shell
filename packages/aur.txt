@@ -4,3 +4,4 @@ yaru-icon-theme
 mpv-modernz
 mpv-thumbfast-git
 ttf-jost
+apple_cursor

@@ -1,0 +1,64 @@
+# Surface roles for the Omarchy plugin host, matched to the batou-shell Quickshell bar
+# (~/.config/quickshell/Theme.qml, Batou). Read by Commons/Color.qml + Style.qml.
+# Bar tokens: popupBg #222220 @0.95, border 2px #9a9488 @0.93 (0xee), radius 4
+# (= Hyprland rounding, read live by Style.cornerRadius), inner radius 2,
+# hover = accent @0.18, pressed/selected = accent @0.32, divider #bcb9b2 @0.2,
+# text #d8d4cc, dim #8a8575, font JetBrainsMono Nerd Font 12/11.
+[font]
+base-size = 12
+# The bar tops out at 13px; Exposé uses "heading" for its search field and settings titles.
+heading = 13
+
+[menu]
+background = "#222220"
+background-alpha = 0.95
+text = "#d8d4cc"
+border = "#9a9488"
+border-alpha = 0.93
+border-width = 2
+scrim = "#121212"
+scrim-alpha = 0.5
+selected-background = "#9a9488"
+selected-background-alpha = 0.32
+selected-text = "#f0ece4"
+
+[popups]
+background = "#222220"
+background-alpha = 0.95
+text = "#d8d4cc"
+border = "#9a9488"
+border-alpha = 0.93
+border-width = 2
+
+[tooltip]
+background = "#222220"
+text = "#d8d4cc"
+border = "#9a9488"
+border-alpha = 0.93
+border-width = 2
+
+# Control states, as the bar draws them: hover/keyboard cursor is a flat
+# accent wash without an outline, selected/pressed a stronger wash, keyboard
+# focus the accent outline of the runner's search field. Idle controls only
+# keep the divider-weight hairline.
+[controls]
+normal-color = "#bcb9b2"
+normal-fill-alpha = 0
+normal-border-alpha = 0.2
+normal-border-width = 1
+hover-cursor-color = "accent"
+hover-cursor-fill-alpha = 0.18
+hover-cursor-border-alpha = 0
+hover-cursor-border-width = 1
+selected-color = "accent"
+selected-fill-alpha = 0.32
+selected-border-alpha = 0
+selected-border-width = 0
+pressed-color = "accent"
+pressed-fill-alpha = 0.32
+focus-color = "accent"
+focus-fill-alpha = 0.18
+focus-border-alpha = 0.93
+focus-border-width = 1
+selection-color = "accent"
+selection-fill-alpha = 0.32

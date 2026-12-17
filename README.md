@@ -25,9 +25,17 @@ the Hyprland windows.
 ## What you get
 
 **Shell (Quickshell, `config/quickshell`)**
-- Top bar: workspaces, window title, media (MPRIS), system stats, clock and
-  calendar, network, Bluetooth, system tray, capture menu, keep-awake toggle,
-  notification centre, power menu
+- Top bar: workspaces, window title, media (MPRIS), clock and calendar,
+  system tray, Claude usage, Bluetooth, network, volume, capture menu,
+  keep-awake toggle, notification centre, power menu
+- Claude usage widget: your Claude plan limits inline in the bar
+  (`5: 7%  7: 37%` = 5-hour session and weekly limit), coloured by level.
+  Click for a flyout with every limit, reset times, extra usage and the weekly
+  split; right-click refreshes. Data comes from `~/.local/bin/claude-usage`,
+  which reads the token of a logged-in [Claude Code](https://claude.com/claude-code)
+  (`~/.claude/.credentials.json`) locally, never refreshes or stores it, polls
+  every 5 minutes and backs off on rate limits. Without Claude Code it just
+  shows "not logged in"
 - Volume mixer: output/input devices, mic, per-application volume, scroll on
   the icon to change volume
 - Media flyout on the bar's now-playing widget: cover, seek bar, transport,
@@ -44,7 +52,19 @@ the Hyprland windows.
 
 **Desktop**
 - Hyprland (Lua config, split into `config/hypr/modules/*.lua`) with
-  hyprbars titlebars and hyprexpo overview
+  hyprbars titlebars
+- Exposé (Super+Tab): macOS-style overview of every open window as a live
+  preview; type to search, Space to Quick Look, Enter to launch. Top-left hot
+  corner and 4-finger swipe up/down too
+- Switch Magic (Alt+Tab family): window switcher with views per scope — all
+  workspaces (Alt+Tab, grid), this monitor (Alt+Shift+Tab, fan), current
+  workspace (Ctrl+Alt+Tab), workspaces (Alt+Super+Tab); restyled with Batou
+  views
+- Exposé and Switch Magic are Omarchy shell plugins, run without Omarchy by a
+  small separate Quickshell host (`local/share/omarchy-plugins-shell`) that
+  matches them to the bar's colours, font, borders and radius
+- Power menus also offer "Reboot to Windows" (one-shot UEFI boot entry, for
+  dual boot) and "Reboot to UEFI"
 - 3 workspaces per monitor, Super+scroll cycles them on the focused monitor
 - Ultrawide-aware tiling: on a 21:9 (or any wider than 2:1) monitor, a lone
   tiled window is centred at 16:9 instead of stretching edge to edge; as soon
@@ -56,6 +76,7 @@ the Hyprland windows.
 - hyprlock lock screen (Super+L)
 - Screenshots (region, full screen, annotate with satty), colour picker
 - USB drives auto-mounted with udiskie
+- macOS cursor (apple_cursor, size 24) everywhere
 - Batou themes for GTK 3/4 (adw-gtk3 + accent overrides), Qt 5/6 (Kvantum +
   qt5ct/qt6ct), kitty, fastfetch, Luciole, zathura, swayimg, Zed, wofi, mpv
   (ModernZ) and an optional Firefox theme with titlebar buttons
@@ -107,13 +128,20 @@ What the installer does:
   `~/.local/share/batou-shell/backup-<timestamp>/`
 - enables hypridle, the ufw firewall (asks first), and the fstrim, paccache
   and reflector timers; sets the GTK theme, icons and fonts via gsettings
-- adds the hyprbars and hyprexpo plugins via hyprpm
+- adds the hyprbars plugin via hyprpm
+- clones the Exposé and Switch Magic plugins into `~/.config/omarchy/plugins`
+  at tested commits and applies the Batou patches (`patch-plugins.py`)
+- on a dual-boot machine with a Windows boot entry, offers to install
+  `reboot-to-windows` to `/usr/local/bin` with a sudoers rule for your user
+  (used by the power menus)
 - if Quickshell was built against an older Qt than the one installed (this
   happens on Arch between rebuilds and can crash the shell), offers to
   rebuild it from the official PKGBUILD
 
 `./uninstall.sh` removes the deployed files and restores the backup
-(`--list`, `--all`, `--dry-run`). It leaves packages and services alone.
+(`--list`, `--all`, `--dry-run`). It leaves packages and services alone, and
+also the plugin checkouts in `~/.config/omarchy/plugins` and
+`reboot-to-windows`.
 
 ## Keybinds
 
@@ -123,13 +151,19 @@ What the installer does:
 | Super+Space / Super+R | Runner |
 | Super+Escape | Power menu (lock, log out, reboot, shut down) |
 | Super+Return | Terminal |
+| Super+Shift+Return | Claude Code in a terminal (`~/.local/bin/claude`, permission prompts off) |
 | Super+E | File manager |
 | Super+B | Firefox |
+| Super+C | Claude desktop (focus or launch `claude-desktop`) |
 | Super+W / Super+Q | Close window |
 | Super+T / Super+V | Toggle floating |
 | Super+1…0 / Super+Shift+1…0 | Go to / move to workspace |
 | Super+scroll | Next / previous workspace on this monitor |
-| Super+Tab | Overview (hyprexpo) |
+| Super+Tab | Exposé (all windows) |
+| Alt+Tab | Switch Magic: all workspaces |
+| Alt+Shift+Tab | Switch Magic: this monitor |
+| Ctrl+Alt+Tab | Switch Magic: current workspace |
+| Alt+Super+Tab | Switch Magic: workspaces |
 | Super+S | Scratchpad workspace |
 | Super+^ (key left of 1) | Tray workspace |
 | Super+L | Lock |
@@ -153,6 +187,16 @@ What the installer does:
   players whose automatic track changes skip the OSD (Firefox by default):
   `quietPlayers` in `config/quickshell/osd/Osd.qml`
 - Idle timeout: `config/hypr/hypridle.conf`
+- Exposé and Switch Magic: their settings panels (`qs -p
+  ~/.local/share/omarchy-plugins-shell ipc call expose settings open`,
+  `... ipc call switch-magic settings`) write to `~/.config/omarchy/shell.json`.
+  Switch Magic binds its own shortcuts at runtime, so don't bind Alt+Tab
+  combinations in `bindings.lua`. After updating a plugin, re-run
+  `~/.local/share/omarchy-plugins-shell/patch-plugins.py` and restart the host
+  (see its `README.md`)
+- Games: `config/hypr/modules/80-hyprland-gaming.lua` (tearing and direct
+  scanout for `steam_app_*`/gamescope); Steam, ProtonUp-Qt and the Claude
+  desktop app float (`modules/floaters.lua`)
 - Ultrawide single-window centring: `config/hypr/modules/looknfeel.lua`
   (`ULTRAWIDE_CENTER = false` to let a lone window fill the screen; the
   `RATIO_*` values set its shape, `NO_TITLEBAR_CLASSES` lists apps without
@@ -160,6 +204,8 @@ What the installer does:
 
 ## Notes
 
+- The Claude usage widget uses an undocumented endpoint
+  (`api.anthropic.com/api/oauth/usage`) that may change; it only reads.
 - NVIDIA: works with `nvidia-open`; the NVIDIA environment variables in
   `config/hypr/hyprland.lua` are only applied when the driver is loaded. Install
   `libva-nvidia-driver` for hardware video decoding.
@@ -169,7 +215,15 @@ What the installer does:
 
 - Colour palette and base theme: [Batou for Omarchy](https://github.com/HANCORE-linux/omarchy-batou-theme)
   by HANCORE (MIT), vendored in `local/share/themes-batou`
+- [Exposé for Omarchy](https://github.com/kristofferr/omarchy-expose)
+  (`expose.window-overview`) by Kristoffer Risanger (MIT), fetched by the
+  installer
+- [Switch Magic](https://github.com/renanmt/switch-magic)
+  (`renanmt.switch-magic`) by Renan Tonheiro (MIT), fetched by the installer
+- Omarchy shell `Commons/` and `Ui/` from [Omarchy](https://github.com/basecamp/omarchy)
+  by Basecamp (MIT), vendored in `local/share/omarchy-plugins-shell`
+  (`LICENSE.omarchy`)
 - [Hyprland](https://hyprland.org), [hyprland-plugins](https://github.com/hyprwm/hyprland-plugins)
-  (hyprbars), [hyprexpo](https://github.com/sandwichfarm/hyprexpo),
+  (hyprbars),
   [Quickshell](https://quickshell.org), [Luciole](https://github.com/noctalia-dev/luciole),
   [ModernZ](https://github.com/Samillion/ModernZ), [Betterfox](https://github.com/yokoffing/Betterfox)

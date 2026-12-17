@@ -30,6 +30,9 @@ rebind("SUPER + B", hl.dsp.exec_cmd("firefox --new-window"))
 --   rebind("SUPER + SHIFT + M", focus_or_launch("<window class>", "<command>"))
 rebind("SUPER + SHIFT + ALT + E", hl.dsp.exec_cmd("xdg-open mailto:"))
 
+-- Claude desktop on SUPER + C (replaces the default close-window bind).
+rebind("SUPER + C", focus_or_launch("com.anthropic.Claude", "claude-desktop"))
+
 -- File manager: Luciole.
 local file_manager = "luciole"
 rebind("SUPER + E",         hl.dsp.exec_cmd(file_manager))
@@ -49,6 +52,8 @@ rebind("SUPER + SHIFT + S", hl.dsp.exec_cmd(screenshot))
 
 -- Terminal on SUPER + RETURN.
 rebind("SUPER + RETURN", hl.dsp.exec_cmd("kitty"))
+-- Claude Code in kitty (no permission prompts) on SUPER + SHIFT + RETURN.
+rebind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd("kitty --directory ~ " .. os.getenv("HOME") .. "/.local/bin/claude --dangerously-skip-permissions"))
 
 -- App menu (~/.config/quickshell/appmenu): tap SUPER on its own (fires on
 -- release, so SUPER + key combos don't trigger it). Same as the bar's logo

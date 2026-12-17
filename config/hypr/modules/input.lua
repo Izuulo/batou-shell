@@ -12,6 +12,7 @@ hl.config({
   input = {
     kb_layout = KB_LAYOUT,
     kb_variant = KB_VARIANT,
+    numlock_by_default = true,
   },
 })
 

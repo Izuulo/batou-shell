@@ -165,6 +165,10 @@ PanelWindow {
     { key: "logout", label: "Log out", verb: "Log out", glyph: 0xF0343, confirm: true,
       cmd: "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'" },
     { key: "reboot", label: "Reboot", verb: "Reboot", glyph: 0xF0709, cmd: "systemctl reboot", confirm: true },
+    { key: "windows", label: "Reboot to Windows", verb: "Reboot to Windows", glyph: 0xF05B3,
+      cmd: "sudo -n /usr/local/bin/reboot-to-windows", confirm: true },
+    { key: "uefi", label: "Reboot to UEFI", verb: "Reboot to UEFI", glyph: 0xF061A,
+      cmd: "systemctl reboot --firmware-setup", confirm: true },
     { key: "poweroff", label: "Shut down", verb: "Shut down", glyph: 0xF0425, cmd: "systemctl poweroff", confirm: true }
   ].filter(a => a.key !== "lock" || session.lockCmd !== "")
 

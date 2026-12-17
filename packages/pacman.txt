@@ -18,7 +18,7 @@ gtk-layer-shell
 wayland-utils
 xdg-utils
 
-# Build deps for hyprpm plugins (hyprbars, hyprexpo)
+# Build deps for hyprpm plugins (hyprbars)
 base-devel
 git
 cmake
@@ -96,7 +96,8 @@ noto-fonts-emoji
 ttf-dejavu
 ttf-liberation
 
-# Scripts used by the configs
+# Scripts used by the configs (claude-usage, patch-plugins.py; git fetches the
+# Exposé and Switch Magic plugins)
 python
 
 # System upkeep
@@ -107,4 +108,5 @@ man-db
 man-pages
 tealdeer
 fwupd
+efibootmgr
 flatpak

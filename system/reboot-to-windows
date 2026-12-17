@@ -1,0 +1,30 @@
+#!/bin/sh
+# One-shot reboot into the original Windows Boot Manager (nvme1 ESP).
+# Sets UEFI BootNext only (applies once, BootOrder is left alone), then reboots.
+# Entry is looked up at runtime: label contains "Windows" and path is bootmgfw.efi.
+#   reboot-to-windows            set BootNext + reboot (needs root)
+#   reboot-to-windows --dry-run  print what would run, change nothing
+set -eu
+
+dry=0
+[ "${1:-}" = "--dry-run" ] && dry=1
+
+efi=$(efibootmgr) || { echo "reboot-to-windows: efibootmgr failed" >&2; exit 1; }
+num=$(printf '%s\n' "$efi" |
+  grep -iE '^Boot[0-9A-F]{4}\*? .*Windows.*Boot Manager' |
+  grep -i 'bootmgfw\.efi' | head -n1 | sed -E 's/^Boot([0-9A-Fa-f]{4}).*/\1/')
+
+if [ -z "$num" ]; then
+  echo "reboot-to-windows: no Windows Boot Manager entry found in NVRAM" >&2
+  exit 1
+fi
+
+if [ "$dry" -eq 1 ]; then
+  echo "Windows entry: Boot$num"
+  echo "would run: efibootmgr --bootnext $num"
+  echo "would run: systemctl reboot"
+  exit 0
+fi
+
+efibootmgr --bootnext "$num" >/dev/null
+systemctl reboot
