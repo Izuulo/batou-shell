@@ -17,7 +17,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
 
-local capture = os.getenv("HOME") .. "/.local/bin/capture "
+local capture = "capture "   -- on PATH (hyprland.lua)
 
 rebind("SUPER + SHIFT + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 rebind("Print",             hl.dsp.exec_cmd(capture .. "full"))

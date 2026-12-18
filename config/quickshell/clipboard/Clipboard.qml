@@ -25,7 +25,7 @@ Scope {
   property bool loading: false
   property var targetScreen: Quickshell.screens.length ? Quickshell.screens[0] : null
 
-  readonly property string listScript: Quickshell.env("HOME") + "/.config/quickshell/clipboard/list.sh"
+  readonly property string listScript: Quickshell.shellDir + "/clipboard/list.sh"
 
   IpcHandler {
     target: "clipboard"

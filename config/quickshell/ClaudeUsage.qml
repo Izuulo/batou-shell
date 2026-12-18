@@ -94,7 +94,7 @@ BarButton {
 
   Process {
     id: proc
-    command: [Quickshell.env("HOME") + "/.local/bin/claude-usage"]
+    command: ["claude-usage"]   // on PATH (hypr/hyprland.lua)
     stdout: StdioCollector {
       onStreamFinished: {
         let d = null

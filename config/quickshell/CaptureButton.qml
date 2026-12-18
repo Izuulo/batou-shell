@@ -12,7 +12,7 @@ BarButton {
     else popup.toggle()
   }
 
-  readonly property string capture: Quickshell.env("HOME") + "/.local/bin/capture"
+  readonly property string capture: "capture"   // on PATH (hypr/hyprland.lua)
 
   // Let the popup unmap before slurp / grim / hyprpicker grab the screen.
   function run(mode) {

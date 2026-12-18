@@ -1,0 +1,5 @@
+# Linked at ~/.config/matugen while batou-shell is active (hyprswap.profile). Batou has its own fixed palette, so a
+# wallpaper colour tool from another desktop (matugen, run by a wallpaper daemon that outlives Hyprland) finds no
+# templates here and recolours nothing: it would otherwise overwrite fastfetch, Luciole, kitty and Hyprland files
+# in this repo. Switching away puts the other desktop's matugen config back.
+[config]

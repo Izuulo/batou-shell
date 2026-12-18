@@ -1,1 +1,11 @@
 *.bak
+# this machine's monitors (hyprswap-install.sh writes it)
+config/hypr/local.lua
+# Exposé / Switch Magic checkouts (hyprswap-install.sh fetches and patches them)
+config/omarchy/plugins/
+# colour files other desktops' wallpaper tools may drop into linked folders; batou doesn't read them
+config/hypr/colors.lua
+config/hypr/hyprlock-colors.conf
+config/kitty/matugen-colors.conf
+config/kitty/skwd-theme.conf
+config/qt6ct/colors/

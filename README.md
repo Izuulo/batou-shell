@@ -109,6 +109,22 @@ the Hyprland windows.
 | Archives | File Roller |
 | Browser | Firefox |
 
+## With hyprswap (this fork)
+
+This fork also runs as a [hyprswap](https://github.com/Izuulo/hyprswap) profile, next to other desktops, instead of
+being installed over your setup. Every config links straight from this repo, so edits are live and land in git.
+
+```sh
+hyprswap add ~/batou-shell          # registers hyprswap.profile
+hyprswap install batou-shell        # this machine's monitors (config/hypr/local.lua) and the Exposé / Switch Magic plugins
+hyprswap switch batou-shell
+```
+
+Packages still come from `packages/*.txt` (see Install below).
+While batou-shell is active, `~/.config/matugen` is an empty config (`config/matugen`), so another desktop's
+wallpaper colours don't rewrite Batou's files. The helper scripts in `local/bin` are found on `PATH`
+(`~/.local/share/batou/bin` under hyprswap, `~/.local/bin` with install.sh).
+
 ## Install
 
 On an existing Arch Linux install (any kernel/GPU driver; set those up first):

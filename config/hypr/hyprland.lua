@@ -10,6 +10,20 @@
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/configuring/
 
+-- batou-shell's helper scripts (capture, claude-usage, ...) are called by name. Under hyprswap they live in
+-- ~/.local/share/batou/bin; install.sh copies them to ~/.local/bin. Both go on PATH for everything Hyprland starts.
+do
+    local home = os.getenv("HOME")
+    hl.env("PATH", home .. "/.local/share/batou/bin:" .. home .. "/.local/bin:" .. (os.getenv("PATH") or "/usr/bin"))
+    -- Under hyprswap the bar is ~/.config/quickshell/batou (other shells keep ~/.config/quickshell); plain `qs` and
+    -- `qs ipc` follow QS_CONFIG_PATH.
+    local f = io.open(home .. "/.config/quickshell/batou/shell.qml", "r")
+    if f then
+        f:close()
+        hl.env("QS_CONFIG_PATH", home .. "/.config/quickshell/batou")
+    end
+end
+
 -- Please note not all available settings / options are set here.
 -- For a full list, see the wiki
 

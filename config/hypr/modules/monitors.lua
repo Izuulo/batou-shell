@@ -8,3 +8,10 @@
 --
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
+-- This machine's monitors: ~/.config/hypr/local.lua when it exists (not committed; hyprswap-install.sh writes it
+-- from the monitors Hyprland has). Rules there override the default above.
+do
+  local f = io.open(os.getenv("HOME") .. "/.config/hypr/local.lua", "r")
+  if f then f:close(); dofile(os.getenv("HOME") .. "/.config/hypr/local.lua") end
+end
